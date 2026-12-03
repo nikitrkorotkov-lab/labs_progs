@@ -34,8 +34,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -57,11 +65,18 @@
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Include="Services\AirLogger\AirLoggerRepository.cs" />
+    <Compile Include="Services\AirLoggerEf\AirLoggerContext.cs" />
+    <Compile Include="Services\AirLoggerEf\AirLoggerEfService.cs" />
+    <Compile Include="Services\AirLoggerEf\DbConfig.cs" />
+    <Compile Include="Services\AirLoggerEf\Entities.cs" />
     <Compile Include="Services\Lab1\Lab1Service.cs" />
     <Compile Include="Services\Lab2\Lab2Service.cs" />
     <Compile Include="Services\Lab3\Lab3Service.cs" />
     <Compile Include="Services\Lab3\Lab3FractalService.cs" />
     <Compile Include="Views\AirLoggerDbControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Views\AirLoggerEfControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Views\Lab1Control.cs">
@@ -161,6 +176,10 @@
     <None Include="regex_test.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config" />
     <None Include="Lab2_SQL\01_create_db.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
