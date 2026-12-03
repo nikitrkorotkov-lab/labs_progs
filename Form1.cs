@@ -11,6 +11,8 @@ namespace labs_prog
             InitializeExceptionLogging();
             InitializeStatusBar();
             InitializeMainMenu();
+            InitializeAirLoggerDb();
+            InitializeAirLoggerEf();
         }
 
         /// <summary>Требование п.1: обработанные исключения фиксируются на главной
@@ -69,6 +71,31 @@ namespace labs_prog
             menuLab5.Click += (s, e) => tabControl.SelectedTab = tabLab5;
 
             menuExit.Click += (s, e) => Close();
+        }
+
+        /// <summary>ЛР2 (вариант 12): вкладка «БД AirLogger» с поиском, сортировкой и фильтрацией.</summary>
+        private void InitializeAirLoggerDb()
+        {
+            var page = new TabPage("БД AirLogger (ЛР2)");
+            page.Controls.Add(new Views.AirLoggerDbControl { Dock = DockStyle.Fill });
+            tabControl.TabPages.Add(page);
+
+            var item = new ToolStripMenuItem("БД AirLogger (ЛР2, вариант 12)");
+            item.Click += (s, e) => tabControl.SelectedTab = page;
+            menuLabs.DropDownItems.Add(item);
+        }
+
+        /// <summary>ЛР3 (вариант 12): клиент AirLogger на Entity Framework (Code First),
+        /// подключение настраивается JSON-файлом appsettings.json.</summary>
+        private void InitializeAirLoggerEf()
+        {
+            var page = new TabPage("БД AirLogger EF (ЛР3)");
+            page.Controls.Add(new Views.AirLoggerEfControl { Dock = DockStyle.Fill });
+            tabControl.TabPages.Add(page);
+
+            var item = new ToolStripMenuItem("БД AirLogger EF (ЛР3, вариант 12)");
+            item.Click += (s, e) => tabControl.SelectedTab = page;
+            menuLabs.DropDownItems.Add(item);
         }
     }
 }
