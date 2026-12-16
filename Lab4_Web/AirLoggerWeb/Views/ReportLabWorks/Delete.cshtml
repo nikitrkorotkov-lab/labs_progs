@@ -1,0 +1,20 @@
+@model ReportLabWork
+@{
+    ViewData["Title"] = "Удаление отчета";
+}
+<h1>Удаление отчета</h1>
+<p class="warn">Вы действительно хотите удалить этот отчет?</p>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Id_ReportLW)</dt><dd>@Model.Id_ReportLW</dd>
+    <dt>@Html.DisplayNameFor(m => m.TitleReportLW)</dt><dd>@Model.TitleReportLW</dd>
+    <dt>@Html.DisplayNameFor(m => m.DateReportLW)</dt><dd>@Model.DateReportLW.ToString("dd.MM.yyyy")</dd>
+    <dt>@Html.DisplayNameFor(m => m.Id_Project)</dt><dd>@Model.Project?.ProjectName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Id_Student)</dt><dd>@Model.Student?.LastName @Model.Student?.FirstName</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id_ReportLW" />
+    <div class="form-actions">
+        <a class="btn secondary" asp-action="Index">Отмена</a>
+        <button type="submit" class="btn danger">Удалить</button>
+    </div>
+</form>

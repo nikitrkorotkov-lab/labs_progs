@@ -1,0 +1,17 @@
+@model ReportLabWork
+@{
+    ViewData["Title"] = "Сведения об отчете";
+}
+<h1>Сведения об отчете</h1>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Id_ReportLW)</dt><dd>@Model.Id_ReportLW</dd>
+    <dt>@Html.DisplayNameFor(m => m.TitleReportLW)</dt><dd>@Model.TitleReportLW</dd>
+    <dt>@Html.DisplayNameFor(m => m.DateReportLW)</dt><dd>@Model.DateReportLW.ToString("dd.MM.yyyy")</dd>
+    <dt>@Html.DisplayNameFor(m => m.VersionReportLW)</dt><dd>@Model.VersionReportLW</dd>
+    <dt>@Html.DisplayNameFor(m => m.Id_Project)</dt><dd>@Model.Project?.ProjectName</dd>
+    <dt>@Html.DisplayNameFor(m => m.Id_Student)</dt><dd>@Model.Student?.LastName @Model.Student?.FirstName</dd>
+</dl>
+<p>
+    <a class="btn" asp-action="Edit" asp-route-id="@Model.Id_ReportLW">Изменить</a>
+    <a asp-action="Index">К списку</a>
+</p>

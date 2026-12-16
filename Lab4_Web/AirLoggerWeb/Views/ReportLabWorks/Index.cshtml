@@ -1,0 +1,51 @@
+@model IEnumerable<ReportLabWork>
+@{
+    ViewData["Title"] = "Отчеты по лабораторным работам";
+    var search = ViewData["Search"] as string;
+}
+<h1>Отчеты по лабораторным работам (таблица ReportLabWork)</h1>
+
+<div class="toolbar">
+    <form method="get" class="filter">
+        <input type="text" name="search" value="@search" placeholder="Поиск по названию отчета" />
+        <button type="submit">Найти</button>
+        <a class="btn secondary" asp-action="Index">Сбросить</a>
+    </form>
+    <a class="btn" asp-action="Create">+ Добавить отчет</a>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.Id_ReportLW)</th>
+        <th>@Html.DisplayNameFor(m => m.TitleReportLW)</th>
+        <th>@Html.DisplayNameFor(m => m.DateReportLW)</th>
+        <th>@Html.DisplayNameFor(m => m.VersionReportLW)</th>
+        <th>@Html.DisplayNameFor(m => m.Id_Project)</th>
+        <th>@Html.DisplayNameFor(m => m.Id_Student)</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id_ReportLW</td>
+            <td>@item.TitleReportLW</td>
+            <td>@item.DateReportLW.ToString("dd.MM.yyyy")</td>
+            <td>@item.VersionReportLW</td>
+            <td>@item.Project?.ProjectName</td>
+            <td>@item.Student?.LastName @item.Student?.FirstName</td>
+            <td class="actions">
+                <a asp-action="Details" asp-route-id="@item.Id_ReportLW">Подробнее</a>
+                <a asp-action="Edit" asp-route-id="@item.Id_ReportLW">Изменить</a>
+                <a class="del" asp-action="Delete" asp-route-id="@item.Id_ReportLW">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any())
+{
+    <p class="muted">Записей нет.</p>
+}

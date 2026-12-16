@@ -1,0 +1,19 @@
+@model UserException
+@{
+    ViewData["Title"] = "Удаление исключения";
+}
+<h1>Удаление исключения</h1>
+<p class="warn">Вы действительно хотите удалить эту запись?</p>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Id)</dt><dd>@Model.Id</dd>
+    <dt>@Html.DisplayNameFor(m => m.Message)</dt><dd>@Model.Message</dd>
+    <dt>@Html.DisplayNameFor(m => m.DateTimeExc)</dt><dd>@Model.DateTimeExc.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+    <dt>@Html.DisplayNameFor(m => m.IndexForm)</dt><dd>@Model.IndexForm</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div class="form-actions">
+        <a class="btn secondary" asp-action="Index">Отмена</a>
+        <button type="submit" class="btn danger">Удалить</button>
+    </div>
+</form>

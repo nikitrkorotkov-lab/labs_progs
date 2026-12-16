@@ -1,0 +1,31 @@
+@model ReportLabWork
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="field">
+    <label asp-for="TitleReportLW"></label>
+    <input asp-for="TitleReportLW" />
+    <span asp-validation-for="TitleReportLW" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="DateReportLW"></label>
+    <input asp-for="DateReportLW" />
+    <span asp-validation-for="DateReportLW" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="VersionReportLW"></label>
+    <input asp-for="VersionReportLW" />
+    <span asp-validation-for="VersionReportLW" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="Id_Project"></label>
+    <select asp-for="Id_Project" asp-items="(SelectList)ViewBag.Projects">
+        <option value="">— выберите проект —</option>
+    </select>
+    <span asp-validation-for="Id_Project" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="Id_Student"></label>
+    <select asp-for="Id_Student" asp-items="(SelectList)ViewBag.Students">
+        <option value="">— выберите студента —</option>
+    </select>
+    <span asp-validation-for="Id_Student" class="validation"></span>
+</div>

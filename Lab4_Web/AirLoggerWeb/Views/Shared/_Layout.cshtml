@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — AirLogger</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<header>
+    <nav>
+        <a class="brand" asp-controller="Home" asp-action="Index">AirLogger</a>
+        <a asp-controller="Home" asp-action="Index">Главная</a>
+        <a asp-controller="UserExceptions" asp-action="Index">Исключения</a>
+        <a asp-controller="ReportLabWorks" asp-action="Index">Отчеты по лабораторным</a>
+    </nav>
+</header>
+<main>
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert ok">@TempData["Message"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert err">@TempData["Error"]</div>
+    }
+    @RenderBody()
+</main>
+<footer>Web-клиент мониторинга исключений AirLogger · Лабораторная работа № 4 · Вариант 12</footer>
+</body>
+</html>
