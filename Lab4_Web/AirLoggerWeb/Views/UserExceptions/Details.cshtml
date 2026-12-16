@@ -1,0 +1,16 @@
+@model UserException
+@{
+    ViewData["Title"] = "Сведения об исключении";
+}
+<h1>Сведения об исключении</h1>
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Id)</dt><dd>@Model.Id</dd>
+    <dt>@Html.DisplayNameFor(m => m.Message)</dt><dd>@Model.Message</dd>
+    <dt>@Html.DisplayNameFor(m => m.TargetSite)</dt><dd>@Model.TargetSite</dd>
+    <dt>@Html.DisplayNameFor(m => m.DateTimeExc)</dt><dd>@Model.DateTimeExc.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+    <dt>@Html.DisplayNameFor(m => m.IndexForm)</dt><dd>@Model.IndexForm</dd>
+</dl>
+<p>
+    <a class="btn" asp-action="Edit" asp-route-id="@Model.Id">Изменить</a>
+    <a asp-action="Index">К списку</a>
+</p>

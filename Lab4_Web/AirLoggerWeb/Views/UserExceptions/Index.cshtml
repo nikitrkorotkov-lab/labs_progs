@@ -1,0 +1,54 @@
+@model IEnumerable<UserException>
+@{
+    ViewData["Title"] = "Исключения";
+    var search = ViewData["Search"] as string;
+    var sort = ViewData["Sort"] as string;
+}
+<h1>Исключения (таблица UserException)</h1>
+
+<form method="get" class="filter">
+    <input type="text" name="search" value="@search" placeholder="Поиск по сообщению или методу" />
+    <select name="sort">
+        <option value="date_desc" selected="@(sort != "date_asc" && sort != "form")">Сначала новые</option>
+        <option value="date_asc" selected="@(sort == "date_asc")">Сначала старые</option>
+        <option value="form" selected="@(sort == "form")">По номеру формы</option>
+    </select>
+    <button type="submit">Применить</button>
+    <a asp-action="Index">Сбросить</a>
+</form>
+
+<p><a class="btn" asp-action="Create">Добавить исключение</a></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.Id)</th>
+        <th>@Html.DisplayNameFor(m => m.Message)</th>
+        <th>@Html.DisplayNameFor(m => m.TargetSite)</th>
+        <th>@Html.DisplayNameFor(m => m.DateTimeExc)</th>
+        <th>@Html.DisplayNameFor(m => m.IndexForm)</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Message</td>
+            <td>@item.TargetSite</td>
+            <td>@item.DateTimeExc.ToString("dd.MM.yyyy HH:mm:ss")</td>
+            <td>@item.IndexForm</td>
+            <td class="actions">
+                <a asp-action="Details" asp-route-id="@item.Id">Подробнее</a>
+                <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any())
+{
+    <p class="muted">Записей нет.</p>
+}

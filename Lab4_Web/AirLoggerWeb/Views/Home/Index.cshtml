@@ -1,0 +1,27 @@
+@model List<KeyValuePair<string, int>>
+@{
+    ViewData["Title"] = "Главная";
+}
+<h1>Мониторинг исключений AirLogger</h1>
+<p>Web-клиент удаленно отображает таблицу исключений информационной системы AirLogger и позволяет выполнять над ней операции создания, чтения, изменения и удаления. По варианту 12 на отдельной странице доступны те же операции над отчетами по лабораторным работам.</p>
+
+@if (ViewData["DbError"] != null)
+{
+    <div class="alert err">@ViewData["DbError"]</div>
+}
+
+<div class="links">
+    <a class="btn" asp-controller="UserExceptions" asp-action="Index">Исключения</a>
+    <a class="btn" asp-controller="ReportLabWorks" asp-action="Index">Отчеты по лабораторным работам</a>
+</div>
+
+<h2>Количество записей в таблицах</h2>
+<table>
+    <thead><tr><th>Таблица</th><th>Записей</th></tr></thead>
+    <tbody>
+    @foreach (var kv in Model)
+    {
+        <tr><td>@kv.Key</td><td>@kv.Value</td></tr>
+    }
+    </tbody>
+</table>

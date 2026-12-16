@@ -1,0 +1,22 @@
+@model UserException
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="field">
+    <label asp-for="Message"></label>
+    <textarea asp-for="Message" rows="3"></textarea>
+    <span asp-validation-for="Message" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="TargetSite"></label>
+    <textarea asp-for="TargetSite" rows="2"></textarea>
+    <span asp-validation-for="TargetSite" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="DateTimeExc"></label>
+    <input asp-for="DateTimeExc" />
+    <span asp-validation-for="DateTimeExc" class="validation"></span>
+</div>
+<div class="field">
+    <label asp-for="IndexForm"></label>
+    <input asp-for="IndexForm" />
+    <span asp-validation-for="IndexForm" class="validation"></span>
+</div>
