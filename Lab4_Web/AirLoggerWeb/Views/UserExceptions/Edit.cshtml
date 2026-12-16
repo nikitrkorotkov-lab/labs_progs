@@ -6,6 +6,8 @@
 <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
     <input type="hidden" asp-for="Id" />
     <partial name="_Fields" model="Model" />
-    <button type="submit" class="btn">Сохранить</button>
-    <a asp-action="Index">Отмена</a>
+    <div class="form-actions">
+        <a class="btn secondary" asp-action="Index">Отмена</a>
+        <button type="submit">Сохранить</button>
+    </div>
 </form>

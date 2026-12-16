@@ -5,6 +5,8 @@
 <h1>Новый отчет по лабораторной работе</h1>
 <form asp-action="Create" method="post">
     <partial name="_Fields" model="Model" />
-    <button type="submit" class="btn">Сохранить</button>
-    <a asp-action="Index">Отмена</a>
+    <div class="form-actions">
+        <a class="btn secondary" asp-action="Index">Отмена</a>
+        <button type="submit">Сохранить</button>
+    </div>
 </form>

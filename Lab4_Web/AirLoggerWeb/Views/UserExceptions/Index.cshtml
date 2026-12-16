@@ -6,18 +6,19 @@
 }
 <h1>Исключения (таблица UserException)</h1>
 
-<form method="get" class="filter">
-    <input type="text" name="search" value="@search" placeholder="Поиск по сообщению или методу" />
-    <select name="sort">
-        <option value="date_desc" selected="@(sort != "date_asc" && sort != "form")">Сначала новые</option>
-        <option value="date_asc" selected="@(sort == "date_asc")">Сначала старые</option>
-        <option value="form" selected="@(sort == "form")">По номеру формы</option>
-    </select>
-    <button type="submit">Применить</button>
-    <a asp-action="Index">Сбросить</a>
-</form>
-
-<p><a class="btn" asp-action="Create">Добавить исключение</a></p>
+<div class="toolbar">
+    <form method="get" class="filter">
+        <input type="text" name="search" value="@search" placeholder="Поиск по сообщению или методу" />
+        <select name="sort">
+            <option value="date_desc" selected="@(sort != "date_asc" && sort != "form")">Сначала новые</option>
+            <option value="date_asc" selected="@(sort == "date_asc")">Сначала старые</option>
+            <option value="form" selected="@(sort == "form")">По номеру формы</option>
+        </select>
+        <button type="submit">Применить</button>
+        <a class="btn secondary" asp-action="Index">Сбросить</a>
+    </form>
+    <a class="btn" asp-action="Create">+ Добавить исключение</a>
+</div>
 
 <table>
     <thead>
@@ -42,7 +43,7 @@
             <td class="actions">
                 <a asp-action="Details" asp-route-id="@item.Id">Подробнее</a>
                 <a asp-action="Edit" asp-route-id="@item.Id">Изменить</a>
-                <a asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                <a class="del" asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
             </td>
         </tr>
     }
